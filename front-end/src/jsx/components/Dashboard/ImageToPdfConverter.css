@@ -1,0 +1,168 @@
+.image-to-pdf-modal .modal-content {
+  max-height: 90vh;
+}
+
+.image-to-pdf-modal .modal-body {
+  overflow-y: auto;
+  max-height: calc(90vh - 120px);
+  padding: 1.5rem;
+}
+
+.upload-area {
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  padding: 2rem;
+  background-color: #f8f9fa;
+  transition: all 0.3s ease;
+}
+
+.upload-area:hover {
+  border-color: #0d6efd;
+  background-color: #f0f7ff;
+}
+
+.border-dashed {
+  border-style: dashed !important;
+}
+
+.selected-images-section, 
+.available-images-section {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.selected-images-section {
+  background-color: #f8f9fa;
+  height: 450px;
+}
+
+.selected-images-list {
+  overflow-y: auto;
+  flex-grow: 1;
+  padding: 0.5rem;
+  min-height: 150px;
+}
+
+.selected-image-item {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 0.5rem;
+  margin-bottom: 0.75rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.selected-image-item:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.selected-image-preview {
+  width: 60px;
+  height: 60px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-right: 1rem;
+  position: relative;
+}
+
+.selected-image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-order {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  border-radius: 0 0 4px 0;
+  padding: 2px 6px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.selected-image-info {
+  flex-grow: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.selected-image-name {
+  font-size: 0.9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 200px;
+}
+
+.remove-image-btn {
+  margin-left: auto;
+}
+
+.available-images-section {
+  background-color: #fff;
+  height: 500px;
+}
+
+.available-images-list {
+  overflow-y: auto;
+  flex-grow: 1;
+  padding: 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.75rem;
+}
+
+.available-image-item {
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.available-image-item:hover {
+  border-color: #aaa;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.available-image-preview {
+  width: 100%;
+  height: 100px;
+  overflow: hidden;
+}
+
+.available-image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.available-image-info {
+  padding: 0.5rem;
+  background-color: #f9f9f9;
+}
+
+.available-image-name {
+  font-size: 0.8rem;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.add-image-btn {
+  width: 100%;
+  font-size: 0.8rem;
+  padding: 0.25rem;
+}

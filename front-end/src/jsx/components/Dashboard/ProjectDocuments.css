@@ -1,0 +1,314 @@
+.document-tabs .nav-link {
+  font-weight: 500;
+  padding: 10px 16px;
+}
+
+.document-grid {
+  margin-top: 1rem;
+}
+
+.document-card {
+  border: 1px solid #e4e4e4;
+  border-radius: 8px;
+  padding: 16px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.document-card:hover {
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.document-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #007bff;
+}
+
+.document-info {
+  flex: 1;
+}
+
+.document-title {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.document-meta {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8rem;
+  color: #6c757d;
+  margin-bottom: 1rem;
+}
+
+.document-meta small {
+  margin-bottom: 2px;
+}
+
+.document-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.document-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  height: 200px;
+}
+
+.preview-icon {
+  font-size: 5rem;
+  color: #6c757d;
+}
+
+.document-details p {
+  margin-bottom: 0.5rem;
+}
+
+/* Empty state styling */
+.empty-state {
+  padding: 40px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.empty-state h5 {
+  margin: 15px 0 10px 0;
+  font-weight: 600;
+}
+
+.empty-state p {
+  max-width: 400px;
+  margin-bottom: 25px;
+}
+
+/* Icon colors for different document types */
+.document-card .doc-icon.image {
+  color: #28a745;
+}
+
+.document-card .doc-icon.video {
+  color: #dc3545;
+}
+
+.document-card .doc-icon.excel {
+  color: #217346;
+}
+
+.document-card .doc-icon.pdf {
+  color: #c8102e;
+}
+
+.document-card .doc-icon.word {
+  color: #2b579a;
+}
+
+.document-card .doc-icon.powerpoint {
+  color: #d24726;
+}
+
+.document-card .doc-icon.audio {
+  color: #6f42c1;
+}
+
+/* Dropzone styling */
+.dropzone {
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  padding: 30px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: #f8f9fa;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.dropzone:hover {
+  border-color: #007bff;
+  background-color: rgba(0, 123, 255, 0.05);
+}
+
+.dropzone-active {
+  border-color: #007bff;
+  background-color: rgba(0, 123, 255, 0.1);
+}
+
+.selected-file {
+  display: flex;
+  align-items: center;
+  padding: 10px 15px;
+  background-color: rgba(0, 123, 255, 0.1);
+  border-radius: 8px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.selected-file strong {
+  display: block;
+  margin-bottom: 3px;
+  word-break: break-all;
+}
+
+.upload-progress {
+  margin-top: 20px;
+}
+
+.upload-progress .progress {
+  height: 8px;
+  border-radius: 4px;
+  background-color: #e9ecef;
+}
+
+.upload-progress .progress-bar {
+  background-color: #007bff;
+}
+
+/* Global styles to indicate dragging state */
+body.drag-active {
+  position: relative;
+}
+
+body.drag-active::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 123, 255, 0.15);
+  border: 3px dashed #007bff;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Folder badge styling */
+.folder-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  margin-left: 10px;
+  font-size: 0.9rem;
+  font-weight: normal;
+}
+
+.folder-badge .close-btn {
+  margin-left: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.2rem;
+  line-height: 1;
+  opacity: 0.7;
+}
+
+.folder-badge .close-btn:hover {
+  opacity: 1;
+}
+
+/* Styling for the "Clear folder filter" button */
+.clear-folder-btn {
+  margin-top: 15px;
+}
+
+/* Folder navigation styling */
+.folder-navigation {
+  background-color: #f8f9fa;
+}
+
+.folder-list {
+  overflow-x: auto;
+  padding-bottom: 5px;
+}
+
+.folder-btn {
+  display: flex;
+  align-items: center;
+  font-weight: 400;
+  white-space: nowrap;
+  transition: all 0.2s;
+  border: 1px solid #dee2e6;
+}
+
+.folder-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+.folder-btn .badge {
+  margin-left: 8px;
+}
+
+/* Search and filter styling */
+.search-filter-bar {
+  background-color: #f8f9fa;
+}
+
+.search-filter-bar .form-control:focus {
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+  border-color: #86b7fe;
+}
+
+.advanced-filters .card {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.search-filter-bar .dropdown-toggle::after {
+  margin-left: 0.5em;
+}
+
+.search-filter-bar .dropdown-menu {
+  min-width: 220px;
+  padding: 8px;
+}
+
+.search-filter-bar .dropdown-item {
+  padding: 8px 16px;
+  border-radius: 4px;
+}
+
+.search-filter-bar .dropdown-item:hover {
+  background-color: rgba(13, 110, 253, 0.1);
+}
+
+.search-filter-bar .dropdown-item.active {
+  background-color: rgba(13, 110, 253, 0.2);
+  color: #212529;
+}
+
+.search-filter-bar .form-select-sm {
+  height: auto;
+}
+
+/* Results count styling */
+.search-filter-bar .text-muted {
+  font-size: 0.9rem;
+}
+
+/* Highlight styling */
+mark {
+  background-color: #ffeb3b;
+  padding: 0.1em 0.2em;
+  border-radius: 2px;
+  font-weight: bold;
+}

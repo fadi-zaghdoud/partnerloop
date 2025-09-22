@@ -1,0 +1,66 @@
+.tag-card {
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.tag-card .card-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.ai-category-badge {
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-right: 8px;
+  margin-bottom: 8px;
+  padding: 0.35em 0.65em;
+  display: inline-block;
+}
+
+.tag-badge {
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.4em 0.8em;
+  border-radius: 16px;
+  cursor: default;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+}
+
+.tag-badge:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.tag-icon {
+  margin-right: 4px;
+  font-size: 0.9rem;
+}
+
+.category-title {
+  font-size: 0.9rem;
+  color: #495057;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.category-group {
+  margin-bottom: 16px;
+}
+
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.ai-categories {
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px dashed #dee2e6;
+}

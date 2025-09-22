@@ -1,0 +1,62 @@
+.document-summary h6 {
+  font-weight: 600;
+  margin-top: 1rem;
+  color: #2c3e50;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 0.25rem;
+}
+
+.document-summary .bullet-point {
+  color: #0d6efd;
+  font-weight: bold;
+  margin-right: 0.5rem;
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.document-summary p {
+  margin-bottom: 0.75rem;
+  line-height: 1.6;
+}
+
+.document-summary h6:first-child {
+  margin-top: 0;
+}
+
+/* Animation for loading state */
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+.generate-summary-btn.loading {
+  position: relative;
+  color: transparent !important;
+}
+
+.generate-summary-btn.loading::after {
+  content: "Analyzing document...";
+  position: absolute;
+  left: 0;
+  right: 0;
+  color: white;
+  animation: pulse 1.5s infinite;
+}
+
+/* Badge for AI-generated content */
+.ai-badge {
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  color: #6c757d;
+  font-size: 0.7rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.5rem;
+}
+
+.ai-badge svg {
+  margin-right: 0.25rem;
+}

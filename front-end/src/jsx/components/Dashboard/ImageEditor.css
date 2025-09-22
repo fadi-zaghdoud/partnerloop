@@ -1,0 +1,348 @@
+/* Windows-style crop container */
+.windows-crop-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #0a0a0a;
+}
+
+/* Windows-style crop frame */
+.windows-crop-frame {
+  border: 2px solid white;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.7);
+  box-sizing: border-box;
+  position: absolute;
+  pointer-events: none; /* Only handles should respond to events */
+}
+
+/* Windows-style crop handles */
+.crop-handle {
+  width: 16px !important;
+  height: 16px !important;
+  background-color: white !important;
+  border: 1px solid rgba(0, 0, 0, 0.5) !important;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.7) !important;
+  z-index: 9999 !important;
+  pointer-events: auto !important; /* Make handles interactive */
+  touch-action: none !important; /* Prevent touch scrolling */
+}
+
+/* Hover state for handles - make them stand out */
+.crop-handle:hover {
+  background-color: #2b9af3 !important;
+  border-color: white !important;
+  transform: scale(1.1) !important;
+  transition: all 0.15s ease !important;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.6) !important;
+}
+
+/* Active state for handles when being dragged */
+.crop-handle:active {
+  background-color: #2b9af3 !important;
+  border-color: white !important;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.7) !important;
+  transform: scale(1.15) !important;
+}
+
+/* Corner positions */
+.crop-handle-nw {
+  top: -7px !important;
+  left: -7px !important;
+  cursor: nwse-resize !important;
+}
+
+.crop-handle-ne {
+  top: -7px !important;
+  right: -7px !important;
+  cursor: nesw-resize !important;
+}
+
+.crop-handle-se {
+  bottom: -7px !important;
+  right: -7px !important;
+  cursor: nwse-resize !important;
+}
+
+.crop-handle-sw {
+  bottom: -7px !important;
+  left: -7px !important;
+  cursor: nesw-resize !important;
+}
+
+/* Side handles for edge resizing */
+.crop-handle-n {
+  top: -7px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  cursor: ns-resize !important;
+}
+
+.crop-handle-e {
+  top: 50% !important;
+  right: -7px !important;
+  transform: translateY(-50%) !important;
+  cursor: ew-resize !important;
+}
+
+.crop-handle-s {
+  bottom: -7px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  cursor: ns-resize !important;
+}
+
+.crop-handle-w {
+  top: 50% !important;
+  left: -7px !important;
+  transform: translateY(-50%) !important;
+  cursor: ew-resize !important;
+}
+
+/* Windows-style image editor styling */
+.image-editor-card {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  border-radius: 8px;
+  border: none;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.image-editor-card .card-header {
+  background: linear-gradient(to right, #4e73df, #224abe);
+  color: white;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+/* Custom styles for the cropper container */
+.custom-cropper-container {
+  background-color: #0a0a0a !important;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Windows-style crop area - more visible */
+.windows-crop-area {
+  border: 2px solid #ffffff !important;
+  box-shadow: 0 0 0 9999em rgba(0, 0, 0, 0.7) !important;
+}
+
+/* Windows-style handles - real square handles instead of dots */
+.crop-handle {
+  position: absolute;
+  width: 16px !important;
+  height: 16px !important;
+  background-color: #ffffff !important;
+  border: 1px solid #333333 !important;
+  box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.7) !important;
+  z-index: 9999 !important;
+  /* Remove pointer-events: none to make handles interactive */
+}
+
+/* Hover effects for crop handles - Windows 10 style */
+.reactEasyCrop_Handle_nw:hover:after,
+.reactEasyCrop_Handle_ne:hover:after,
+.reactEasyCrop_Handle_se:hover:after,
+.reactEasyCrop_Handle_sw:hover:after,
+.reactEasyCrop_Handle_n:hover:after,
+.reactEasyCrop_Handle_e:hover:after,
+.reactEasyCrop_Handle_s:hover:after,
+.reactEasyCrop_Handle_w:hover:after {
+  background-color: #f0f0f0 !important;
+  border-color: rgba(0, 0, 0, 0.8) !important;
+  box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.9) !important;
+  transform: scale(1.1);
+  transition: all 0.15s ease;
+}
+
+/* Active/drag state for handles */
+.reactEasyCrop_Handle_nw:active:after,
+.reactEasyCrop_Handle_ne:active:after,
+.reactEasyCrop_Handle_se:active:after,
+.reactEasyCrop_Handle_sw:active:after,
+.reactEasyCrop_Handle_n:active:after,
+.reactEasyCrop_Handle_e:active:after,
+.reactEasyCrop_Handle_s:active:after,
+.reactEasyCrop_Handle_w:active:after {
+  background-color: #2b9af3 !important;
+  border-color: white !important;
+}
+
+/* Show a visual indication when the crop area is being dragged */
+.reactEasyCrop_CropArea:active {
+  border-color: #2b9af3 !important;
+  border-width: 2px !important;
+}
+
+/* Windows-style crop interface styles */
+/* Make the cropper container take full height and width of its parent */
+.custom-cropper-container {
+  height: 100% !important;
+  width: 100% !important;
+  position: relative;
+  background-color: #0a0a0a !important; /* Dark background like Windows Photos */
+}
+
+/* Prevent dragging the image - only allow moving the crop box */
+.reactEasyCrop_Image {
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+/* Override react-easy-crop's default handle styling to match Windows Photos app */
+.reactEasyCrop_Container .reactEasyCrop_CropArea {
+  border: 2px solid white !important;
+  box-shadow: 0 0 0 9999em rgba(0, 0, 0, 0.7) !important;
+  cursor: default !important; /* Only handles should be draggable */
+}
+
+/* Windows Photos app has white square handles with a drop shadow */
+.reactEasyCrop_CropArea > * {
+  width: 14px !important;
+  height: 14px !important;
+  background-color: white !important;
+  border: 1px solid rgba(0, 0, 0, 0.5) !important;
+  border-radius: 0 !important; /* Square handles like Windows Photos */
+  box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.9) !important;
+  z-index: 9999 !important;
+  pointer-events: auto !important; /* Ensure handles are clickable */
+}
+
+/* Positioning for the handles - exact Windows Photos positioning */
+.reactEasyCrop_Handle_nw {
+  top: -6px !important;
+  left: -6px !important;
+}
+
+.reactEasyCrop_Handle_n {
+  top: -6px !important;
+}
+
+.reactEasyCrop_Handle_ne {
+  top: -6px !important;
+  right: -6px !important;
+}
+
+.reactEasyCrop_Handle_e {
+  right: -6px !important;
+}
+
+.reactEasyCrop_Handle_se {
+  bottom: -6px !important;
+  right: -6px !important;
+}
+
+.reactEasyCrop_Handle_s {
+  bottom: -6px !important;
+}
+
+.reactEasyCrop_Handle_sw {
+  bottom: -6px !important;
+  left: -6px !important;
+}
+
+.reactEasyCrop_Handle_w {
+  left: -6px !important;
+}
+
+/* Windows-style cursors for the handles */
+.reactEasyCrop_Handle_nw { cursor: nwse-resize !important; }
+.reactEasyCrop_Handle_ne { cursor: nesw-resize !important; }
+.reactEasyCrop_Handle_se { cursor: nwse-resize !important; }
+.reactEasyCrop_Handle_sw { cursor: nesw-resize !important; }
+.reactEasyCrop_Handle_n { cursor: ns-resize !important; }
+.reactEasyCrop_Handle_e { cursor: ew-resize !important; }
+.reactEasyCrop_Handle_s { cursor: ns-resize !important; }
+.reactEasyCrop_Handle_w { cursor: ew-resize !important; }
+
+/* Windows-style grab cursor when dragging the crop area */
+.reactEasyCrop_CropArea {
+  cursor: move !important;
+}
+
+/* Highlight handles on hover exactly like Windows Photos */
+.reactEasyCrop_CropArea > *:hover {
+  background-color: #2b9af3 !important; /* Windows blue highlight */
+  border-color: white !important;
+  transform: scale(1.1);
+  transition: all 0.1s ease-out;
+}
+
+/* Make sure the crop box doesn't move, only resize */
+.reactEasyCrop_CropArea {
+  cursor: default !important;
+}
+
+/* Ensure the handles show the correct cursors */
+.reactEasyCrop_Handle_nw { cursor: nwse-resize !important; }
+.reactEasyCrop_Handle_ne { cursor: nesw-resize !important; }
+.reactEasyCrop_Handle_se { cursor: nwse-resize !important; }
+.reactEasyCrop_Handle_sw { cursor: nesw-resize !important; }
+.reactEasyCrop_Handle_n { cursor: ns-resize !important; }
+.reactEasyCrop_Handle_e { cursor: ew-resize !important; }
+.reactEasyCrop_Handle_s { cursor: ns-resize !important; }
+.reactEasyCrop_Handle_w { cursor: ew-resize !important; }
+
+/* Make crop area border blue when actively dragging - Windows style */
+.reactEasyCrop_CropArea.dragging,
+.windows-crop-area.dragging {
+  border-color: #2b9af3 !important;
+  transition: border-color 0.1s ease;
+}
+
+/* Improved slider for zoom control - Windows 10 style */
+input[type=range] {
+  height: 25px;
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 10px 0;
+  width: 100%;
+  background: transparent;
+}
+
+input[type=range]:focus {
+  outline: none;
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0px 0px 1px #000000;
+  background: #2b579a;
+  border-radius: 3px;
+  border: 0px solid #000000;
+}
+
+input[type=range]::-webkit-slider-thumb {
+  box-shadow: 0px 0px 3px #000000;
+  border: 2px solid #ffffff;
+  height: 20px;
+  width: 20px;
+  border-radius: 20px;
+  background: #2b579a;
+  cursor: pointer;
+  -webkit-appearance: none;
+  margin-top: -7px;
+}
+
+/* Button hover effects */
+button.btn-outline-primary:hover,
+button.btn-outline-secondary:hover,
+button.btn-outline-warning:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: all 0.2s;
+}
+
+button.btn-success:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  transition: all 0.2s;
+}

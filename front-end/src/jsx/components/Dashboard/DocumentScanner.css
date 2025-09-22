@@ -1,0 +1,70 @@
+/* DocumentScanner.css */
+.document-scanner-modal .modal-dialog {
+  max-width: 800px;
+}
+
+.document-scanner-modal .upload-area {
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.document-scanner-modal .upload-area:hover {
+  border-color: #007bff;
+  background-color: rgba(0, 123, 255, 0.05);
+}
+
+.document-scanner-modal .selected-file-item {
+  background-color: #f8f9fa;
+  border: 1px solid #e9ecef;
+  transition: all 0.2s ease;
+}
+
+.document-scanner-modal .selected-file-item:hover {
+  background-color: #e9ecef;
+}
+
+.document-scanner-modal .file-name {
+  font-weight: 500;
+}
+
+/* Image Editor Styles */
+.image-editor-card {
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.ReactCrop {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.ReactCrop__crop-selection {
+  border: 2px solid #007bff;
+}
+
+.ReactCrop__drag-handle {
+  background-color: #007bff;
+}
+
+.ReactCrop__drag-handle::after {
+  background-color: rgba(0, 123, 255, 0.5);
+}
+
+.image-editor-toolbar {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.image-editor-toolbar .btn {
+  margin: 0 5px;
+}
+
+.image-zoom-control {
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+}

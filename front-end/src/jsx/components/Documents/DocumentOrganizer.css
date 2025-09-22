@@ -1,0 +1,56 @@
+.document-organizer-btn {
+  margin-right: 10px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.document-organizer-modal .folder-structure {
+  margin-top: 15px;
+}
+
+.document-organizer-modal .folders-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.document-organizer-modal .folder-card {
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  height: 100%;
+  border: 1px solid #e7e7e7;
+}
+
+.document-organizer-modal .folder-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.document-organizer-modal .folder-card.selected {
+  border: 2px solid #3a7afe;
+  background-color: rgba(58, 122, 254, 0.15);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.document-organizer-modal .folder-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 15px;
+  color: #3a7afe;
+}
+
+.document-organizer-modal .folder-description {
+  font-size: 0.85rem;
+  color: #6e6e6e;
+  margin-bottom: 10px;
+  min-height: 40px;
+}
+
+.document-organizer-modal .folder-stats {
+  font-size: 0.8rem;
+  color: #8e8e8e;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 10px;
+}

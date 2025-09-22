@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test Notification Sound</title>
+</head>
+<body>
+  <h1>Test Notification Sound</h1>
+  <button id="playButton">Play Notification Sound</button>
+  
+  <script>
+    document.getElementById('playButton').addEventListener('click', function() {
+      // Log the attempt
+      console.log('Attempting to play notification sound...');
+      
+      try {
+        // Try the sound file from both public URL and relative path
+        const soundUrl = './sounds/notification.mp3';
+        console.log('Using sound URL:', soundUrl);
+        
+        // Create audio element
+        const audio = new Audio(soundUrl);
+        
+        // Ensure it's not muted
+        audio.muted = false;
+        audio.volume = 1.0;
+        
+        // Add event listeners for debugging
+        audio.onplay = () => console.log('✅ Sound started playing');
+        audio.onended = () => console.log('✅ Sound finished playing');
+        audio.onerror = (e) => console.error('❌ Sound error:', e);
+        
+        // Try to play the sound
+        audio.play()
+          .then(() => console.log('✅ Sound playing successfully'))
+          .catch(error => {
+            console.error('❌ Play error:', error);
+            document.body.innerHTML += '<p style="color: red">Error: ' + error.message + '</p>';
+          });
+      } catch (error) {
+        console.error('❌ General error:', error);
+        document.body.innerHTML += '<p style="color: red">Error: ' + error.message + '</p>';
+      }
+    });
+  </script>
+</body>
+</html>

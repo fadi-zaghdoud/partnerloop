@@ -1,0 +1,181 @@
+.meetings-section {
+  padding: 20px 0;
+}
+
+.meetings-section .meeting-card {
+  transition: all 0.3s ease;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.meetings-section .meeting-card:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.meetings-section .meeting-details {
+  color: #6c757d;
+  font-size: 14px;
+}
+
+.meetings-section .meeting-details i {
+  width: 16px;
+  text-align: center;
+}
+
+.meetings-section .participants-avatars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.meetings-section .participant-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  object-fit: cover;
+}
+
+.meetings-section .participant-count {
+  background-color: #6c757d;
+  color: white;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.meetings-section .meeting-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.meetings-section .meeting-passcode {
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.meetings-section .btn-sm {
+  font-size: 12px;
+  padding: 6px 12px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .meetings-section .meeting-card .row {
+    flex-direction: column;
+  }
+
+  .meetings-section .meeting-card .col-md-8,
+  .meetings-section .meeting-card .col-md-4 {
+    width: 100%;
+  }
+
+  .meetings-section .meeting-actions {
+    align-items: flex-start;
+    margin-top: 16px;
+  }
+}
+
+/* Loading spinner */
+.meetings-section .spinner-border {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* Empty state */
+.meetings-section .text-center i {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+/* Filters */
+.meetings-section .d-flex.gap-2 .btn {
+  margin-right: 8px;
+}
+
+.meetings-section .d-flex.gap-2 .btn:last-child {
+  margin-right: 0;
+}
+
+/* Meeting status badges */
+.meetings-section .badge {
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 12px;
+}
+
+/* Dropdown menu */
+.meetings-section .dropdown-menu {
+  min-width: 120px;
+}
+
+/* Card body padding */
+.meetings-section .card-body {
+  padding: 20px;
+}
+
+/* Meeting title */
+.meetings-section .meeting-card h5 {
+  margin-bottom: 8px;
+  color: #495057;
+}
+
+/* Meeting description */
+.meetings-section .meeting-card .text-muted {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Time and date display */
+.meetings-section .meeting-details .d-flex {
+  margin-bottom: 8px;
+}
+
+.meetings-section .meeting-details .d-flex span {
+  margin-right: 16px;
+}
+
+.meetings-section .meeting-details .d-flex span:last-child {
+  margin-right: 0;
+}
+
+/* Join button styling */
+.meetings-section .btn-success {
+  background-color: #28a745;
+  border-color: #28a745;
+}
+
+.meetings-section .btn-success:hover {
+  background-color: #218838;
+  border-color: #1e7e34;
+}
+
+/* Admin actions */
+.meetings-section .dropdown-toggle::after {
+  margin-left: 8px;
+}
+
+/* Animation for new meetings */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.meetings-section .meeting-card {
+  animation: fadeIn 0.3s ease-out;
+}

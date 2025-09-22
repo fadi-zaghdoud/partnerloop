@@ -1,0 +1,1025 @@
+// Enhanced Gantt Board Styles with Modern Design
+.gantt-board-card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  background: #ffffff;
+  
+  .card-header {
+    border-bottom: 1px solid #e5e7eb;
+    background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+    color: #1f2937;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    
+    .card-title {
+      color: #1f2937;
+      font-weight: 700;
+      margin-bottom: 0;
+      font-size: 1.25rem;
+      text-shadow: none;
+    }
+  }
+
+  .gantt-container {
+    overflow-x: auto;
+    min-height: 500px;
+    padding: 1.5rem;
+    background: #ffffff;
+    border-radius: 0 0 12px 12px;
+    
+    // Custom scrollbar
+    &::-webkit-scrollbar {
+      height: 8px;
+    }
+    
+    &::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 4px;
+    }
+    
+    &::-webkit-scrollbar-thumb {
+      background: linear-gradient(90deg, #6b7280, #4b5563);
+      border-radius: 4px;
+      
+      &:hover {
+        background: linear-gradient(90deg, #4b5563, #374151);
+      }
+    }
+    
+    .gantt-target {
+      min-width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      
+      // Enhanced Frappe Gantt styles
+      .gantt {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        border-radius: 8px;
+        
+        .grid-header {
+          fill: #f8fafc;
+          stroke: #e2e8f0;
+          font-weight: 600;
+        }
+        
+        .grid-row {
+          fill: transparent;
+          stroke: #f1f5f9;
+          
+          // Alternating row background
+          &:nth-child(even) {
+            fill: #fafafa;
+          }
+          
+          &:nth-child(odd) {
+            fill: #ffffff;
+          }
+        }
+        
+        .today-highlight {
+          fill: rgba(59, 130, 246, 0.1);
+          stroke: #3b82f6;
+          stroke-width: 2;
+          stroke-dasharray: 5, 5;
+        }
+        
+        .arrow {
+          stroke: #6b7280;
+          stroke-width: 2;
+          fill: none;
+          filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+        }
+        
+        .bar-progress {
+          fill: url(#progressGradient);
+          rx: 6;
+        }
+        
+        .bar-invalid {
+          fill: transparent;
+          stroke: #ef4444;
+          stroke-width: 2;
+          stroke-dasharray: 5;
+          rx: 6;
+        }
+        
+        .bar-label {
+          fill: #374151;
+          font-size: 13px;
+          font-weight: 600;
+          text-anchor: start;
+          text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+        }
+        
+        .handle {
+          fill: #3b82f6;
+          cursor: ew-resize;
+          opacity: 0;
+          transition: opacity 0.2s ease;
+          
+          &:hover {
+            opacity: 1;
+            fill: #2563eb;
+          }
+        }
+        
+        // Enhanced task styling with status-based colors
+        .gantt-task-completed {
+          fill: #22c55e;
+          stroke: #16a34a;
+          stroke-width: 1;
+          rx: 8;
+          filter: drop-shadow(0 2px 4px rgba(34, 197, 94, 0.3));
+          transition: all 0.2s ease;
+          
+          &:hover {
+            fill: #16a34a;
+            transform: translateY(-1px);
+            filter: drop-shadow(0 4px 8px rgba(34, 197, 94, 0.4));
+          }
+        }
+        
+        .gantt-task-in-progress {
+          fill: #0ea5e9;
+          stroke: #0284c7;
+          stroke-width: 1;
+          rx: 8;
+          filter: drop-shadow(0 2px 4px rgba(59, 130, 246, 0.3));
+          transition: all 0.2s ease;
+          
+          &:hover {
+            fill: #0284c7;
+            transform: translateY(-1px);
+            filter: drop-shadow(0 4px 8px rgba(59, 130, 246, 0.4));
+          }
+        }
+        
+        .gantt-task-overdue {
+          fill: #ef4444;
+          stroke: #dc2626;
+          stroke-width: 2;
+          rx: 8;
+          filter: drop-shadow(0 2px 4px rgba(239, 68, 68, 0.4));
+          animation: pulseGlow 2s infinite;
+          
+          &:hover {
+            animation-play-state: paused;
+            filter: drop-shadow(0 4px 8px rgba(239, 68, 68, 0.5));
+          }
+        }
+        
+        .gantt-task-normal {
+          fill: #6b7280;
+          stroke: #4b5563;
+          stroke-width: 1;
+          rx: 8;
+          filter: drop-shadow(0 2px 4px rgba(107, 114, 128, 0.3));
+          transition: all 0.2s ease;
+          
+          &:hover {
+            fill: #4b5563;
+            transform: translateY(-1px);
+            filter: drop-shadow(0 4px 8px rgba(107, 114, 128, 0.4));
+          }
+        }
+        
+        .gantt-task-high-priority {
+          fill: #f59e0b;
+          stroke: #d97706;
+          stroke-width: 1;
+          rx: 8;
+          filter: drop-shadow(0 2px 4px rgba(245, 158, 11, 0.3));
+          transition: all 0.2s ease;
+          
+          &:hover {
+            fill: #d97706;
+            transform: translateY(-1px);
+            filter: drop-shadow(0 4px 8px rgba(245, 158, 11, 0.4));
+          }
+        }
+        
+        @keyframes pulseGlow {
+          0% { 
+            opacity: 1; 
+            filter: drop-shadow(0 2px 4px rgba(239, 68, 68, 0.4));
+          }
+          50% { 
+            opacity: 0.8; 
+            filter: drop-shadow(0 4px 12px rgba(239, 68, 68, 0.6));
+          }
+          100% { 
+            opacity: 1; 
+            filter: drop-shadow(0 2px 4px rgba(239, 68, 68, 0.4));
+          }
+        }
+      }
+      
+      // Enhanced Gantt popup styles with better tooltip
+      .popup-wrapper {
+        .details-container {
+          background: linear-gradient(145deg, #ffffff, #f8fafc);
+          border: 1px solid #e5e7eb;
+          border-radius: 12px;
+          padding: 20px;
+          box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+          max-width: 350px;
+          backdrop-filter: blur(10px);
+          
+          h5 {
+            margin-bottom: 16px;
+            color: #111827;
+            font-weight: 700;
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 10px;
+            font-size: 1.1rem;
+          }
+          
+          p {
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #6b7280;
+            line-height: 1.5;
+            
+            strong {
+              color: #111827;
+              font-weight: 600;
+            }
+            
+            &:last-child {
+              margin-bottom: 0;
+            }
+          }
+          
+          .task-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+            
+            .meta-item {
+              background: #f3f4f6;
+              border-radius: 6px;
+              padding: 4px 8px;
+              font-size: 12px;
+              color: #374151;
+              
+              .icon {
+                color: #3b82f6;
+                margin-right: 4px;
+              }
+            }
+          }
+          
+          .task-progress {
+            background: #e5e7eb;
+            border-radius: 10px;
+            height: 8px;
+            overflow: hidden;
+            margin: 8px 0;
+            position: relative;
+            
+            .progress-fill {
+              height: 100%;
+              background: linear-gradient(90deg, #22c55e, #3b82f6);
+              border-radius: 10px;
+              transition: width 0.3s ease;
+            }
+            
+            .progress-text {
+              position: absolute;
+              top: 50%;
+              left: 50%;
+              transform: translate(-50%, -50%);
+              font-size: 10px;
+              font-weight: 600;
+              color: white;
+              text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Enhanced Task Statistics with Colored Badges and Icons
+.gantt-stats-header {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(248, 250, 252, 0.9));
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(229, 231, 235, 0.5);
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  
+  .stat-item {
+    text-align: center;
+    padding: 1rem;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(229, 231, 235, 0.3);
+    transition: all 0.3s ease;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      background: rgba(255, 255, 255, 0.9);
+    }
+    
+    .stat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: white;
+      
+      &.badge-total {
+        background: linear-gradient(135deg, #3b82f6, #1e40af);
+      }
+      
+      &.badge-completed {
+        background: linear-gradient(135deg, #22c55e, #16a34a);
+      }
+      
+      &.badge-in-progress {
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+      }
+      
+      &.badge-overdue {
+        background: linear-gradient(135deg, #ef4444, #dc2626);
+        animation: pulseGlow 2s infinite;
+      }
+      
+      .icon {
+        font-size: 0.75rem;
+      }
+    }
+    
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(45deg, #3b82f6, #1e40af);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .stat-label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    // Status-specific number colors
+    &.stat-completed .stat-number {
+      background: linear-gradient(45deg, #22c55e, #16a34a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    &.stat-in-progress .stat-number {
+      background: linear-gradient(45deg, #f59e0b, #d97706);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    &.stat-overdue .stat-number {
+      background: linear-gradient(45deg, #ef4444, #dc2626);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  }
+}
+
+// Enhanced Overall Progress Bar
+.overall-progress-container {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 12px;
+  border: 1px solid rgba(229, 231, 235, 0.5);
+  
+  .progress-label {
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .progress-bar-container {
+    position: relative;
+    height: 20px;
+    background: #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6 0%, #22c55e 50%, #f59e0b 100%);
+      border-radius: 10px;
+      transition: width 0.8s ease;
+      position: relative;
+      
+      &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.4),
+          transparent
+        );
+        animation: shimmer 2s infinite;
+      }
+    }
+    
+    .progress-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 12px;
+      font-weight: 700;
+      color: white;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+      z-index: 2;
+    }
+  }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+// Legacy compatibility styles
+.gantt-board-card .card-header.bg-light {
+  .text-primary { color: #3b82f6 !important; }
+  .text-success { color: #22c55e !important; }
+  .text-warning { color: #f59e0b !important; }
+  .text-danger { color: #ef4444 !important; }
+  .text-muted { color: #6b7280 !important; }
+  
+  .fw-bold {
+    font-size: 1.25rem;
+    font-weight: 600 !important;
+  }
+  
+  small {
+    font-size: 0.75rem;
+  }
+}
+
+// Modal improvements
+.modal {
+  .modal-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+    
+    .modal-title {
+      color: #212529;
+      font-weight: 600;
+    }
+  }
+  
+  .modal-body {
+    .form-label {
+      font-weight: 600;
+      color: #495057;
+      margin-bottom: 0.5rem;
+    }
+    
+    .form-control, .form-select {
+      border: 1px solid #ced4da;
+      
+      &:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+      }
+    }
+    
+    .form-range {
+      &::-webkit-slider-thumb {
+        background: #007bff;
+      }
+      
+      &::-moz-range-thumb {
+        background: #007bff;
+        border: none;
+      }
+    }
+    
+    .badge {
+      font-size: 0.9em;
+      padding: 0.5em 0.75em;
+    }
+  }
+  
+  .modal-footer {
+    background-color: #f8f9fa;
+    border-top: 1px solid #dee2e6;
+    
+    .btn {
+      min-width: 80px;
+    }
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .gantt-board-card {
+    .card-header {
+      .row {
+        flex-direction: column;
+        gap: 1rem;
+        
+        .col {
+          text-align: center;
+        }
+        
+        .col-auto {
+          align-self: center;
+        }
+      }
+    }
+    
+    .gantt-container {
+      .gantt .bar-label {
+        font-size: 10px;
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .gantt-board-card .card-header.bg-light {
+    .row {
+      .col-md-2, .col-md-4 {
+        margin-bottom: 1rem;
+        text-align: center;
+        
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
+}
+
+// Responsive design enhancements for all devices
+@media (max-width: 1200px) {
+  .gantt-board {
+    padding: 1rem;
+    
+    .gantt-stats-header {
+      margin-bottom: 1rem;
+      padding: 1rem;
+      
+      .stat-item {
+        padding: 0.75rem;
+        
+        .stat-number {
+          font-size: 1.5rem;
+        }
+        
+        .stat-badge {
+          padding: 6px 10px;
+          font-size: 0.75rem;
+        }
+      }
+    }
+    
+    .overall-progress-container {
+      margin: 1rem 0;
+      padding: 0.75rem;
+      
+      .progress-bar-container {
+        height: 16px;
+        
+        .progress-text {
+          font-size: 11px;
+        }
+      }
+    }
+    
+    .gantt-header {
+      padding: 1rem;
+      
+      h5 {
+        font-size: 1.1rem;
+      }
+    }
+    
+    .gantt-container {
+      border-radius: 8px;
+      
+      :global(.gantt-container) {
+        padding: 0.75rem;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .gantt-board {
+    padding: 0.75rem;
+    
+    .gantt-stats-header {
+      .stat-item {
+        padding: 0.5rem;
+        
+        .stat-number {
+          font-size: 1.25rem;
+        }
+        
+        .stat-badge {
+          font-size: 0.7rem;
+          padding: 4px 8px;
+          
+          .icon {
+            font-size: 0.65rem;
+          }
+        }
+        
+        .stat-label {
+          font-size: 0.7rem;
+        }
+      }
+    }
+    
+    .overall-progress-container {
+      padding: 0.5rem;
+      
+      .progress-label {
+        font-size: 0.8rem;
+      }
+      
+      .progress-bar-container {
+        height: 14px;
+        
+        .progress-text {
+          font-size: 10px;
+        }
+      }
+    }
+    
+    .gantt-header {
+      padding: 0.75rem;
+      
+      h5 {
+        font-size: 1rem;
+      }
+    }
+    
+    .gantt-container {
+      margin-top: 0.75rem;
+      
+      :global(.gantt-container) {
+        padding: 0.5rem;
+        font-size: 0.85rem;
+        
+        .gantt-popup {
+          max-width: 280px;
+          font-size: 0.8rem;
+          
+          .popup-title {
+            font-size: 0.85rem;
+          }
+          
+          .popup-meta {
+            font-size: 0.75rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .gantt-board {
+    padding: 0.5rem;
+    
+    .gantt-stats-header {
+      .stat-item {
+        .stat-number {
+          font-size: 1rem;
+        }
+        
+        .stat-badge {
+          font-size: 0.65rem;
+          padding: 3px 6px;
+        }
+      }
+    }
+    
+    .overall-progress-container {
+      .progress-bar-container {
+        height: 12px;
+        
+        .progress-text {
+          font-size: 9px;
+        }
+      }
+    }
+    
+    .gantt-header h5 {
+      font-size: 0.9rem;
+    }
+    
+    .gantt-container {
+      :global(.gantt-container) {
+        font-size: 0.8rem;
+        
+        .gantt-popup {
+          max-width: 250px;
+          font-size: 0.75rem;
+        }
+      }
+    }
+  }
+}
+
+// High-resolution screen optimizations
+@media (min-width: 1920px) {
+  .gantt-board {
+    .gantt-stats-header {
+      .stat-item {
+        .stat-number {
+          font-size: 2.5rem;
+        }
+        
+        .stat-badge {
+          padding: 10px 16px;
+          font-size: 0.9rem;
+        }
+      }
+    }
+    
+    .overall-progress-container {
+      .progress-bar-container {
+        height: 24px;
+        
+        .progress-text {
+          font-size: 14px;
+        }
+      }
+    }
+    
+    .gantt-container {
+      :global(.gantt-container) {
+        .gantt-popup {
+          max-width: 380px;
+          font-size: 0.95rem;
+        }
+      }
+    }
+  }
+}
+
+// Print media styles for documentation and reporting
+@media print {
+  .gantt-board {
+    background: white !important;
+    color: black !important;
+    
+    .gantt-stats-header,
+    .overall-progress-container,
+    .gantt-container {
+      background: white !important;
+      border: 1px solid #ddd !important;
+      box-shadow: none !important;
+    }
+    
+    .stat-badge,
+    .progress-bar {
+      background: #ddd !important;
+      color: black !important;
+    }
+    
+    .gantt-header {
+      background: #f5f5f5 !important;
+      color: black !important;
+    }
+  }
+}
+
+.gantt-header-wrapper {
+  padding: 1.25rem 1.5rem 1rem;
+  background: linear-gradient(135deg,#ffffff 0%,#f1f5f9 100%);
+  border-bottom: 1px solid #e5e7eb;
+  
+  .gantt-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  
+  .gantt-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #1f2937;
+  }
+  
+  .view-mode-group .btn {
+    font-weight: 500;
+  }
+  
+  .gantt-stats-inline {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(90px,1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+    align-items: stretch;
+  }
+  .gantt-stats-inline .stat-box, .gantt-stats-inline .overall-progress.mini {width:100%;}
+  
+  .stat-box {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    min-width: 70px;
+    align-items: flex-start;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+  
+  .stat-box .label {
+    font-size: 0.65rem;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    color: #6b7280;
+    font-weight: 600;
+  }
+  
+  .stat-box .value {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #111827;
+  }
+  
+  .stat-box.total .value {
+    color: #3b82f6;
+  }
+  
+  .stat-box.completed .value {
+    color: #22c55e;
+  }
+  
+  .stat-box.progress .value {
+    color: #f59e0b;
+  }
+  
+  .stat-box.overdue .value {
+    color: #ef4444;
+  }
+  
+  .overall-progress.mini {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    min-width: 140px;
+  }
+  
+  .overall-progress .progress-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #6b7280;
+  }
+  
+  .overall-progress .progress-shell {
+    flex: 1;
+    height: 6px;
+    background: #e5e7eb;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+  
+  .overall-progress .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg,#3b82f6,#22c55e,#f59e0b);
+    transition: width .5s ease;
+  }
+  
+  .overall-progress .progress-percent {
+    font-size: .7rem;
+    font-weight: 600;
+    color: #374151;
+  }
+  
+  .gantt-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+    gap: .75rem;
+  }
+  
+  .gantt-legend li {
+    font-size: .7rem;
+    color: #4b5563;
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+  }
+  
+  .gantt-legend .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  
+  .gantt-legend .dot.completed {
+    background: #22c55e;
+  }
+  
+  .gantt-legend .dot.in-progress {
+    background: #3b82f6;
+  }
+  
+  .gantt-legend .dot.high {
+    background: #f59e0b;
+  }
+  
+  .gantt-legend .dot.overdue {
+    background: #ef4444;
+  }
+  
+  .gantt-legend .dot.normal {
+    background: #6b7280;
+  }
+  
+  .gantt-filters select {
+    min-width: 130px;
+  }
+}
+
+@media (max-width: 768px) {
+  .gantt-header-wrapper {
+    padding: 1rem;
+    
+    .gantt-header-wrapper .gantt-stats-inline {
+      gap: .5rem;
+    }
+    
+    .gantt-header-wrapper .stat-box {
+      padding: .4rem .6rem;
+    }
+    
+    .gantt-header-wrapper .overall-progress.mini {
+      min-width: 120px;
+    }
+    
+    .gantt-header-wrapper .gantt-toolbar {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+}
+
+.gantt-header-wrapper .btn-outline-secondary.btn-sm {border-color:#d1d5db;color:#374151;background:#fff;}
+.gantt-header-wrapper .btn-outline-secondary.btn-sm:hover {background:#f3f4f6;color:#111827;}
+.gantt-header-wrapper .btn-outline-secondary.btn-sm:active, .gantt-header-wrapper .btn-outline-secondary.btn-sm.active {background:#e5e7eb;color:#111827;}
+
+@media (max-width: 992px) {
+  .gantt-header-wrapper {
+    .gantt-stats-inline {grid-template-columns: repeat(3, minmax(90px,1fr));}
+  }
+}
+@media (max-width: 640px) {
+  .gantt-header-wrapper {
+    .gantt-stats-inline {grid-template-columns: repeat(2, minmax(120px,1fr));}
+  }
+}
+@media (max-width: 420px) {
+  .gantt-header-wrapper {
+    .gantt-stats-inline {grid-template-columns: 1fr;}
+  }
+}

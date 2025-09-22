@@ -1,0 +1,53 @@
+/* Custom styles for the notification page */
+.notification-scroll-container {
+  scrollbar-width: thin;
+  scrollbar-color: #e0e0e0 #f8f9fa;
+}
+
+.notification-scroll-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.notification-scroll-container::-webkit-scrollbar-track {
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.notification-scroll-container::-webkit-scrollbar-thumb {
+  background-color: #e0e0e0;
+  border-radius: 8px;
+}
+
+.notification-scroll-container::-webkit-scrollbar-thumb:hover {
+  background-color: #d0d0d0;
+}
+
+.notification-unread {
+  border-left: 4px solid #4e73df !important;
+  background-color: rgba(78, 115, 223, 0.05);
+}
+
+.notification-icon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #f8f9fa;
+}
+
+.badge-sm {
+  padding: 0.2em 0.4em;
+  font-size: 75%;
+}
+
+/* Compact card styles */
+.card {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}

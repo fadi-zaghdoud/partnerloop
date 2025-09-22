@@ -1,0 +1,103 @@
+/* Custom Local Fonts for S2T Branding */
+
+/* Orbitron Font for S2T */
+@font-face {
+    font-family: 'Orbitron';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('./Orbitron-Regular.woff2') format('woff2'),
+         url('./Orbitron-Regular.woff') format('woff'),
+         url('./Orbitron-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Orbitron';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('./Orbitron-Bold.woff2') format('woff2'),
+         url('./Orbitron-Bold.woff') format('woff'),
+         url('./Orbitron-Bold.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Orbitron';
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url('./Orbitron-ExtraBold.woff2') format('woff2'),
+         url('./Orbitron-ExtraBold.woff') format('woff'),
+         url('./Orbitron-ExtraBold.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Orbitron';
+    font-style: normal;
+    font-weight: 900;
+    font-display: swap;
+    src: url('./Orbitron-Black.woff2') format('woff2'),
+         url('./Orbitron-Black.woff') format('woff'),
+         url('./Orbitron-Black.ttf') format('truetype');
+}
+
+/* Cairo Font for Arabic Text */
+@font-face {
+    font-family: 'Cairo';
+    font-style: normal;
+    font-weight: 200;
+    font-display: swap;
+    src: url('./Cairo-ExtraLight.woff2') format('woff2'),
+         url('./Cairo-ExtraLight.woff') format('woff'),
+         url('./Cairo-ExtraLight.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Cairo';
+    font-style: normal;
+    font-weight: 300;
+    font-display: swap;
+    src: url('./Cairo-Light.woff2') format('woff2'),
+         url('./Cairo-Light.woff') format('woff'),
+         url('./Cairo-Light.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Cairo';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('./Cairo-Regular.woff2') format('woff2'),
+         url('./Cairo-Regular.woff') format('woff'),
+         url('./Cairo-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Cairo';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('./Cairo-Medium.woff2') format('woff2'),
+         url('./Cairo-Medium.woff') format('woff'),
+         url('./Cairo-Medium.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Cairo';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('./Cairo-SemiBold.woff2') format('woff2'),
+         url('./Cairo-SemiBold.woff') format('woff'),
+         url('./Cairo-SemiBold.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Cairo';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('./Cairo-Bold.woff2') format('woff2'),
+         url('./Cairo-Bold.woff') format('woff'),
+         url('./Cairo-Bold.ttf') format('truetype');
+}

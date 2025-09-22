@@ -1,0 +1,44 @@
+/* Styling for the crop instructions overlay */
+.crop-instructions {
+  color: rgba(255, 255, 255, 0.9);
+  background-color: rgba(0, 0, 0, 0.6);
+  padding: 8px 16px;
+  border-radius: 4px;
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.85rem;
+  text-align: center;
+  max-width: 80%;
+  z-index: 1000;
+  pointer-events: none;
+  animation: fadeIn 0.3s ease-in-out forwards, fadeOut 0.3s ease-in-out 5s forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Custom tooltip styling for crop help */
+.crop-help-tooltip {
+  background-color: rgba(50, 50, 50, 0.9) !important;
+  color: white !important;
+  border-radius: 4px !important;
+  padding: 8px 12px !important;
+  font-size: 0.85rem !important;
+  max-width: 250px !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Increase the z-index of crop handles to make sure they're always clickable */
+.reactEasyCrop_CropArea > * {
+  z-index: 9999 !important;
+  pointer-events: auto !important;
+}
